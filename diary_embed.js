@@ -51,19 +51,25 @@ document.addEventListener('DOMContentLoaded', () => {
 function renderProfitBadges(dayRecords) {
     if (!dayRecords || dayRecords.length === 0) return '';
 
-    let total = 0;
     let html = '<div class="profit-badges">';
     dayRecords.forEach(record => {
-        total += record.profit;
         html += `<span class="profit-badge">${escapeHtml(record.machine_name)} `
             + `<b style="color: ${profitColor(record.profit)};">${formatK(record.profit)}</b></span>`;
     });
-    // 複数機種打った日は合計も表示する
-    if (dayRecords.length > 1) {
-        html += `<span class="profit-badge total">合計 <b style="color: ${profitColor(total)};">${formatK(total)}</b></span>`;
-    }
     html += '</div>';
     return html;
+}
+
+/**
+ * その日の合計収支を日付の隣に表示するHTMLとして生成する
+ * @param {Array<Object>} dayRecords - その日の収支データ
+ * @returns {string} 生成されたHTML文字列 (データがなければ空文字)
+ */
+function renderDailyTotal(dayRecords) {
+    if (!dayRecords || dayRecords.length === 0) return '';
+
+    const total = dayRecords.reduce((sum, record) => sum + record.profit, 0);
+    return `<span class="diary-daily-total">合計 <b style="color: ${profitColor(total)};">${formatK(total)}</b></span>`;
 }
 
 /**
@@ -111,12 +117,14 @@ function groupAndRenderDiaries(entries, recordsByDate) {
             htmlOutput += `<div class="section" id="d-${escapeHtml(entry.date)}">`;
             // 収支データがある日は日ごと収支ページへのリンクにする
             const dateText = `${monthDisplay}/${dayDisplay}`;
-            htmlOutput += recordsByDate[entry.date]
-                ? `<h3><a href="days.html?date=${escapeHtml(entry.date)}" title="この日の収支を見る">${dateText}</a></h3>`
+            const dayRecords = recordsByDate[entry.date];
+            // 収支データがある日は日付の隣に合計収支を表示する
+            htmlOutput += dayRecords
+                ? `<h3><a href="days.html?date=${escapeHtml(entry.date)}" title="この日の収支を見る">${dateText}</a>${renderDailyTotal(dayRecords)}</h3>`
                 : `<h3>${dateText}</h3>`;
 
             // その日の収支のバッジ
-            htmlOutput += renderProfitBadges(recordsByDate[entry.date]);
+            htmlOutput += renderProfitBadges(dayRecords);
 
             // 日記本文 (HTMLをエスケープし、改行を<br>に変換)
             htmlOutput += `<p>${escapeHtml(entry.text).replace(/\n/g, '<br>')}</p>`;

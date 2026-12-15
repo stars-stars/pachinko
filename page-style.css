@@ -288,8 +288,16 @@ td{
     padding: 2px 12px;
 }
 
-.profit-badge.total{
-    border-width: 2px;
+/* 日記の日付の隣に表示するその日の合計収支 */
+.diary-daily-total{
+    margin-left: 16px;
+    font-size: 18px;
+    font-weight: normal;
+    /* 機種別収支のバッジと同じ枠で囲む */
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 2px solid #32a1ce;
+    border-radius: 999px;
+    padding: 2px 12px;
 }
 
 .profile{
