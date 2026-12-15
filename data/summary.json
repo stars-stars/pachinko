@@ -1,13 +1,13 @@
 {
-    "total_profit": -983900,
-    "last_updated": "2026-12-09",
-    "num_of_sessions": 529,
-    "num_of_days": 219,
+    "total_profit": -964800,
+    "last_updated": "2026-12-14",
+    "num_of_sessions": 540,
+    "num_of_days": 221,
     "stats": {
-        "session_win_rate": 0.3157,
-        "day_win_rate": 0.4018,
-        "avg_investment": 12388,
-        "avg_profit_per_day": -4493,
+        "session_win_rate": 0.3167,
+        "day_win_rate": 0.4072,
+        "avg_investment": 12275,
+        "avg_profit_per_day": -4366,
         "max_day_win": {
             "date": "2025-12-23",
             "profit": 202600
@@ -52,19 +52,19 @@
         },
         {
             "machine": "マギレコ",
-            "investment": 470000,
-            "return": 535400,
-            "profit": 65400,
-            "sessions": 20,
-            "win_rate": 0.4
+            "investment": 493000,
+            "return": 563900,
+            "profit": 70900,
+            "sessions": 22,
+            "win_rate": 0.4091
         },
         {
             "machine": "eリコリコ",
-            "investment": 89000,
-            "return": 153800,
-            "profit": 64800,
-            "sessions": 12,
-            "win_rate": 0.25
+            "investment": 92500,
+            "return": 156200,
+            "profit": 63700,
+            "sessions": 13,
+            "win_rate": 0.2308
         },
         {
             "machine": "ブルーロック",
@@ -99,6 +99,14 @@
             "win_rate": 0.5
         },
         {
+            "machine": "ヴァルヴレイヴ",
+            "investment": 176000,
+            "return": 180000,
+            "profit": 4000,
+            "sessions": 18,
+            "win_rate": 0.3889
+        },
+        {
             "machine": "無職転生",
             "investment": 7000,
             "return": 7500,
@@ -119,14 +127,6 @@
             "investment": 1000,
             "return": 0,
             "profit": -1000,
-            "sessions": 1,
-            "win_rate": 0.0
-        },
-        {
-            "machine": "リゼロ鬼がかり2",
-            "investment": 2000,
-            "return": 0,
-            "profit": -2000,
             "sessions": 1,
             "win_rate": 0.0
         },
@@ -187,6 +187,14 @@
             "win_rate": 0.0
         },
         {
+            "machine": "リゼロ鬼がかり2",
+            "investment": 6500,
+            "return": 0,
+            "profit": -6500,
+            "sessions": 2,
+            "win_rate": 0.0
+        },
+        {
             "machine": "東京リベンジャーズ",
             "investment": 8000,
             "return": 0,
@@ -212,19 +220,11 @@
         },
         {
             "machine": "eエヴァンゲリオン",
-            "investment": 15000,
+            "investment": 16000,
             "return": 0,
-            "profit": -15000,
-            "sessions": 2,
+            "profit": -16000,
+            "sessions": 3,
             "win_rate": 0.0
-        },
-        {
-            "machine": "ヴァルヴレイヴ",
-            "investment": 161000,
-            "return": 146000,
-            "profit": -15000,
-            "sessions": 17,
-            "win_rate": 0.3529
         },
         {
             "machine": "eからくりサーカス2",
@@ -315,14 +315,6 @@
             "win_rate": 0.0
         },
         {
-            "machine": "Lリコリコ",
-            "investment": 125000,
-            "return": 85000,
-            "profit": -40000,
-            "sessions": 7,
-            "win_rate": 0.4286
-        },
-        {
             "machine": "pエヴァンゲリオン",
             "investment": 40500,
             "return": 0,
@@ -347,6 +339,14 @@
             "win_rate": 0.0
         },
         {
+            "machine": "Lリコリコ",
+            "investment": 133000,
+            "return": 85000,
+            "profit": -48000,
+            "sessions": 8,
+            "win_rate": 0.375
+        },
+        {
             "machine": "東京喰種",
             "investment": 54000,
             "return": 2000,
@@ -364,11 +364,11 @@
         },
         {
             "machine": "リゼロ鬼がかり",
-            "investment": 375500,
+            "investment": 377900,
             "return": 294900,
-            "profit": -80600,
-            "sessions": 46,
-            "win_rate": 0.1957
+            "profit": -83000,
+            "sessions": 47,
+            "win_rate": 0.1915
         },
         {
             "machine": "南国育ち",
@@ -404,19 +404,19 @@
         },
         {
             "machine": "ノリ打ち収支",
-            "investment": 507300,
-            "return": 321600,
-            "profit": -185700,
-            "sessions": 35,
-            "win_rate": 0.4
+            "investment": 521700,
+            "return": 339600,
+            "profit": -182100,
+            "sessions": 37,
+            "win_rate": 0.4054
         },
         {
             "machine": "ジャグラー",
-            "investment": 1352800,
-            "return": 969700,
-            "profit": -383100,
-            "sessions": 173,
-            "win_rate": 0.3931
+            "investment": 1355800,
+            "return": 980700,
+            "profit": -375100,
+            "sessions": 174,
+            "win_rate": 0.3966
         }
     ],
     "monthly_profits": [
@@ -560,9 +560,9 @@
         },
         {
             "month": "2026-12",
-            "investment": 50300,
-            "return": 55100,
-            "profit": 4800
+            "investment": 125100,
+            "return": 149000,
+            "profit": 23900
         }
     ],
     "yearly_profits": [
@@ -586,9 +586,9 @@
         },
         {
             "year": 2026,
-            "investment": 4030600,
-            "return": 3832500,
-            "profit": -198100
+            "investment": 4105400,
+            "return": 3926400,
+            "profit": -179000
         }
     ],
     "daily_cumulative": [
@@ -1686,6 +1686,16 @@
             "date": "2026-12-09",
             "profit": 4800,
             "cumulative": -983900
+        },
+        {
+            "date": "2026-12-13",
+            "profit": 8000,
+            "cumulative": -975900
+        },
+        {
+            "date": "2026-12-14",
+            "profit": 11100,
+            "cumulative": -964800
         }
     ]
 }
