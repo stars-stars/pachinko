@@ -1,13 +1,13 @@
 {
-    "total_profit": -988700,
-    "last_updated": "2026-11-23",
-    "num_of_sessions": 523,
-    "num_of_days": 217,
+    "total_profit": -983900,
+    "last_updated": "2026-12-09",
+    "num_of_sessions": 529,
+    "num_of_days": 219,
     "stats": {
-        "session_win_rate": 0.3117,
-        "day_win_rate": 0.4009,
-        "avg_investment": 12434,
-        "avg_profit_per_day": -4556,
+        "session_win_rate": 0.3157,
+        "day_win_rate": 0.4018,
+        "avg_investment": 12388,
+        "avg_profit_per_day": -4493,
         "max_day_win": {
             "date": "2025-12-23",
             "profit": 202600
@@ -20,11 +20,11 @@
     "machine_profits": [
         {
             "machine": "ヴァルヴレイヴ2",
-            "investment": 1120900,
-            "return": 1481600,
-            "profit": 360700,
-            "sessions": 54,
-            "win_rate": 0.4074
+            "investment": 1121900,
+            "return": 1489400,
+            "profit": 367500,
+            "sessions": 55,
+            "win_rate": 0.4182
         },
         {
             "machine": "ビッグドリーム",
@@ -75,6 +75,14 @@
             "win_rate": 0.3333
         },
         {
+            "machine": "炎炎ノ消防隊",
+            "investment": 46000,
+            "return": 64000,
+            "profit": 18000,
+            "sessions": 5,
+            "win_rate": 0.4
+        },
+        {
             "machine": "モンキーターン",
             "investment": 6000,
             "return": 13000,
@@ -89,14 +97,6 @@
             "profit": 4000,
             "sessions": 2,
             "win_rate": 0.5
-        },
-        {
-            "machine": "炎炎ノ消防隊",
-            "investment": 45000,
-            "return": 46000,
-            "profit": 1000,
-            "sessions": 4,
-            "win_rate": 0.25
         },
         {
             "machine": "無職転生",
@@ -284,11 +284,11 @@
         },
         {
             "machine": "ゴッドイーター",
-            "investment": 34000,
-            "return": 2500,
-            "profit": -31500,
-            "sessions": 2,
-            "win_rate": 0.5
+            "investment": 47500,
+            "return": 14900,
+            "profit": -32600,
+            "sessions": 3,
+            "win_rate": 0.3333
         },
         {
             "machine": "Lカバネリ",
@@ -315,6 +315,14 @@
             "win_rate": 0.0
         },
         {
+            "machine": "Lリコリコ",
+            "investment": 125000,
+            "return": 85000,
+            "profit": -40000,
+            "sessions": 7,
+            "win_rate": 0.4286
+        },
+        {
             "machine": "pエヴァンゲリオン",
             "investment": 40500,
             "return": 0,
@@ -329,14 +337,6 @@
             "profit": -40500,
             "sessions": 12,
             "win_rate": 0.1667
-        },
-        {
-            "machine": "Lリコリコ",
-            "investment": 114000,
-            "return": 72000,
-            "profit": -42000,
-            "sessions": 6,
-            "win_rate": 0.3333
         },
         {
             "machine": "L東京喰種",
@@ -395,20 +395,20 @@
             "win_rate": 0.381
         },
         {
-            "machine": "ノリ打ち収支",
-            "investment": 483500,
-            "return": 317700,
-            "profit": -165800,
-            "sessions": 33,
-            "win_rate": 0.3939
-        },
-        {
             "machine": "リゼロ強欲",
             "investment": 383500,
             "return": 204800,
             "profit": -178700,
             "sessions": 37,
             "win_rate": 0.1351
+        },
+        {
+            "machine": "ノリ打ち収支",
+            "investment": 507300,
+            "return": 321600,
+            "profit": -185700,
+            "sessions": 35,
+            "win_rate": 0.4
         },
         {
             "machine": "ジャグラー",
@@ -557,6 +557,12 @@
             "investment": 150500,
             "return": 145400,
             "profit": -5100
+        },
+        {
+            "month": "2026-12",
+            "investment": 50300,
+            "return": 55100,
+            "profit": 4800
         }
     ],
     "yearly_profits": [
@@ -580,9 +586,9 @@
         },
         {
             "year": 2026,
-            "investment": 3980300,
-            "return": 3777400,
-            "profit": -202900
+            "investment": 4030600,
+            "return": 3832500,
+            "profit": -198100
         }
     ],
     "daily_cumulative": [
@@ -1670,6 +1676,16 @@
             "date": "2026-11-23",
             "profit": -15000,
             "cumulative": -988700
+        },
+        {
+            "date": "2026-12-06",
+            "profit": 0,
+            "cumulative": -988700
+        },
+        {
+            "date": "2026-12-09",
+            "profit": 4800,
+            "cumulative": -983900
         }
     ]
 }
