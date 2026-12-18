@@ -1,13 +1,13 @@
 {
-    "total_profit": -964800,
-    "last_updated": "2026-12-14",
-    "num_of_sessions": 540,
-    "num_of_days": 221,
+    "total_profit": -913800,
+    "last_updated": "2026-12-18",
+    "num_of_sessions": 548,
+    "num_of_days": 222,
     "stats": {
-        "session_win_rate": 0.3167,
-        "day_win_rate": 0.4072,
-        "avg_investment": 12275,
-        "avg_profit_per_day": -4366,
+        "session_win_rate": 0.3175,
+        "day_win_rate": 0.4099,
+        "avg_investment": 12258,
+        "avg_profit_per_day": -4116,
         "max_day_win": {
             "date": "2025-12-23",
             "profit": 202600
@@ -51,12 +51,20 @@
             "win_rate": 1.0
         },
         {
+            "machine": "Lかのかり",
+            "investment": 35000,
+            "return": 121400,
+            "profit": 86400,
+            "sessions": 1,
+            "win_rate": 1.0
+        },
+        {
             "machine": "マギレコ",
-            "investment": 493000,
-            "return": 563900,
-            "profit": 70900,
-            "sessions": 22,
-            "win_rate": 0.4091
+            "investment": 494000,
+            "return": 569300,
+            "profit": 75300,
+            "sessions": 23,
+            "win_rate": 0.4348
         },
         {
             "machine": "eリコリコ",
@@ -97,14 +105,6 @@
             "profit": 4000,
             "sessions": 2,
             "win_rate": 0.5
-        },
-        {
-            "machine": "ヴァルヴレイヴ",
-            "investment": 176000,
-            "return": 180000,
-            "profit": 4000,
-            "sessions": 18,
-            "win_rate": 0.3889
         },
         {
             "machine": "無職転生",
@@ -211,10 +211,26 @@
             "win_rate": 0.0
         },
         {
+            "machine": "ヴァルヴレイヴ",
+            "investment": 189000,
+            "return": 180000,
+            "profit": -9000,
+            "sessions": 19,
+            "win_rate": 0.3684
+        },
+        {
             "machine": "沖ドキ",
             "investment": 10000,
             "return": 0,
             "profit": -10000,
+            "sessions": 1,
+            "win_rate": 0.0
+        },
+        {
+            "machine": "Lゾンサガ",
+            "investment": 18000,
+            "return": 3000,
+            "profit": -15000,
             "sessions": 1,
             "win_rate": 0.0
         },
@@ -283,22 +299,6 @@
             "win_rate": 0.0
         },
         {
-            "machine": "ゴッドイーター",
-            "investment": 47500,
-            "return": 14900,
-            "profit": -32600,
-            "sessions": 3,
-            "win_rate": 0.3333
-        },
-        {
-            "machine": "Lカバネリ",
-            "investment": 33000,
-            "return": 0,
-            "profit": -33000,
-            "sessions": 3,
-            "win_rate": 0.0
-        },
-        {
             "machine": "ミリオンゴッド",
             "investment": 33000,
             "return": 0,
@@ -315,6 +315,14 @@
             "win_rate": 0.0
         },
         {
+            "machine": "ゴッドイーター",
+            "investment": 60500,
+            "return": 22500,
+            "profit": -38000,
+            "sessions": 4,
+            "win_rate": 0.25
+        },
+        {
             "machine": "pエヴァンゲリオン",
             "investment": 40500,
             "return": 0,
@@ -329,6 +337,14 @@
             "profit": -40500,
             "sessions": 12,
             "win_rate": 0.1667
+        },
+        {
+            "machine": "Lカバネリ",
+            "investment": 41000,
+            "return": 0,
+            "profit": -41000,
+            "sessions": 4,
+            "win_rate": 0.0
         },
         {
             "machine": "L東京喰種",
@@ -405,18 +421,18 @@
         {
             "machine": "ノリ打ち収支",
             "investment": 521700,
-            "return": 339600,
-            "profit": -182100,
-            "sessions": 37,
-            "win_rate": 0.4054
+            "return": 342200,
+            "profit": -179500,
+            "sessions": 38,
+            "win_rate": 0.4211
         },
         {
             "machine": "ジャグラー",
-            "investment": 1355800,
+            "investment": 1356800,
             "return": 980700,
-            "profit": -375100,
-            "sessions": 174,
-            "win_rate": 0.3966
+            "profit": -376100,
+            "sessions": 175,
+            "win_rate": 0.3943
         }
     ],
     "monthly_profits": [
@@ -560,9 +576,9 @@
         },
         {
             "month": "2026-12",
-            "investment": 125100,
-            "return": 149000,
-            "profit": 23900
+            "investment": 214100,
+            "return": 289000,
+            "profit": 74900
         }
     ],
     "yearly_profits": [
@@ -586,9 +602,9 @@
         },
         {
             "year": 2026,
-            "investment": 4105400,
-            "return": 3926400,
-            "profit": -179000
+            "investment": 4194400,
+            "return": 4066400,
+            "profit": -128000
         }
     ],
     "daily_cumulative": [
@@ -1696,6 +1712,11 @@
             "date": "2026-12-14",
             "profit": 11100,
             "cumulative": -964800
+        },
+        {
+            "date": "2026-12-18",
+            "profit": 51000,
+            "cumulative": -913800
         }
     ]
 }
