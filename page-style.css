@@ -201,6 +201,12 @@ header a[aria-current="page"]{
     margin: 0 10px;
 }
 
+/* 金額 (千円単位) の入力欄 */
+.amount-input{
+    width: 6em;
+    margin-right: 2px;
+}
+
 .btn-clear, .btn-filter{
     color: white;
     border: none;

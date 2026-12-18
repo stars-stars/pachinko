@@ -6,6 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const startDateInput = document.getElementById('start-date');
     const endDateInput = document.getElementById('end-date');
     const machineSelect = document.getElementById('machine-filter');
+    const amountTargetSelect = document.getElementById('amount-target');
+    const minAmountInput = document.getElementById('min-amount');
+    const maxAmountInput = document.getElementById('max-amount');
+    const sortOrderSelect = document.getElementById('sort-order');
     const filterBtn = document.getElementById('filter-btn');
     const clearBtn = document.getElementById('clear-btn');
     const periodSummary = document.getElementById('period-summary');
@@ -77,9 +81,16 @@ document.addEventListener('DOMContentLoaded', () => {
         // 日付でソート (新しい日付が上に来るように降順ソート)
         recordsToRender.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-        // データを年月でグループ化し、表を生成
-        const groupedData = groupAndRenderTables(recordsToRender, diaryDates);
-        dataContainer.innerHTML = groupedData;
+        const sortOrder = sortOrderSelect.value;
+        if (sortOrder === 'date-desc') {
+            // データを年月でグループ化し、表を生成
+            dataContainer.innerHTML = groupAndRenderTables(recordsToRender, diaryDates);
+        } else {
+            // 金額順のときは月ごとに分けず、1つの表に並べる
+            const direction = sortOrder === 'amount-desc' ? -1 : 1;
+            dataContainer.innerHTML = renderAmountSortedTable(
+                recordsToRender, diaryDates, amountTargetSelect.value, direction);
+        }
 
         // 縞模様のスタイルを適用
         applyZebraStriping();
@@ -91,7 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 期間合計を計算して表示する関数
     function updatePeriodSummary(recordsToRender) {
         // フィルターが指定されている場合のみ合計を表示する
-        if (!startDateInput.value && !endDateInput.value && !machineSelect.value) {
+        if (!startDateInput.value && !endDateInput.value && !machineSelect.value
+            && minAmountInput.value === '' && maxAmountInput.value === '') {
             periodSummary.style.display = 'none';
             return;
         }
@@ -138,17 +150,53 @@ document.addEventListener('DOMContentLoaded', () => {
             filtered = filtered.filter(r => r.machine_name === machine);
         }
 
+        filtered = filterByAmount(filtered);
+
         renderData(filtered);
     });
 
-    // 機種を選んだらすぐに絞り込む
+    // 指定した金額 (千円単位) の範囲に入るデータだけを残す
+    // 対象が「日別合計」のときは、その日の合計が範囲に入る日のデータをすべて残す
+    function filterByAmount(records) {
+        // 下限と上限が逆に入力されていたら入れ替える
+        if (minAmountInput.value !== '' && maxAmountInput.value !== ''
+            && Number(minAmountInput.value) > Number(maxAmountInput.value)) {
+            [minAmountInput.value, maxAmountInput.value] = [maxAmountInput.value, minAmountInput.value];
+        }
+        // 小数の誤差で境界の値が漏れないように、円単位の整数で比較する
+        const min = minAmountInput.value === '' ? -Infinity : Math.round(Number(minAmountInput.value) * 1000);
+        const max = maxAmountInput.value === '' ? Infinity : Math.round(Number(maxAmountInput.value) * 1000);
+        if (min === -Infinity && max === Infinity) return records;
+
+        const inRange = value => value >= min && value <= max;
+        if (amountTargetSelect.value === 'day') {
+            const totals = dailyTotals(records);
+            return records.filter(r => inRange(totals[r.date]));
+        }
+        return records.filter(r => inRange(r.profit));
+    }
+
+    // 機種・並び順・金額の対象を選んだらすぐに絞り込む
     machineSelect.addEventListener('change', () => filterBtn.click());
+    sortOrderSelect.addEventListener('change', () => filterBtn.click());
+    amountTargetSelect.addEventListener('change', () => filterBtn.click());
+
+    // 金額の入力欄で Enter を押したら絞り込む
+    [minAmountInput, maxAmountInput].forEach(input => {
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') filterBtn.click();
+        });
+    });
 
     // 「クリア」ボタンのイベント
     clearBtn.addEventListener('click', () => {
         startDateInput.value = '';
         endDateInput.value = '';
         machineSelect.value = '';
+        minAmountInput.value = '';
+        maxAmountInput.value = '';
+        amountTargetSelect.value = 'record';
+        sortOrderSelect.value = 'date-desc';
         renderData(allRecords);
     });
 
@@ -200,53 +248,100 @@ function groupAndRenderTables(records, diaryDates) {
         const sortedDays = Object.keys(recordsByDay).sort((a, b) => parseInt(a) - parseInt(b)); // 日付の昇順ソート
 
         sortedDays.forEach(day => {
-            const dayRecords = recordsByDay[day];
-            const rowSpanCount = dayRecords.length;
-
-            // 日別合計収支を事前に計算
-            let dailyTotalProfit = 0;
-            dayRecords.forEach(record => {
-                dailyTotalProfit += record.profit / 1000;
-            })
-
-            dayRecords.forEach((record, index) => {
-                const isFirstRow = index === 0;
-                const profit = record.profit / 1000;
-
-                // 行の開始
-                const rowClasses = isFirstRow ? 'day day-group-start' : 'day';
-                htmlOutput += `<tr class="${rowClasses}">`;
-
-                if (isFirstRow) {
-                    // 最初の行のみ日付セルを挿入 (日記がある日は日記へのリンクを付ける)
-                    const dateDisplay = yearMonth.substring(5) + '/' + day; // 例: 07/07
-                    const diaryLink = diaryDates.has(record.date)
-                        ? ` <a class="diary-link" href="diary.html#d-${record.date}" title="この日の日記を見る">📖</a>`
-                        : '';
-                    htmlOutput += `<td rowspan="${rowSpanCount}">${dateDisplay}${diaryLink}</td>`;
-                }
-
-                // データの挿入（千円単位に変換）
-                htmlOutput += `<td>${escapeHtml(record.machine_name)}</td>`;
-                htmlOutput += `<td class="amount">${formatK(parseInt(record.investment))}</td>`;
-                htmlOutput += `<td class="amount">${formatK(parseInt(record.return))}</td>`;
-
-                // 収支セル (色付け対応)
-                htmlOutput += `<td class="amount profit"><span style="color: ${profitColor(profit)};">${profit.toFixed(1)}k</span></td>`;
-
-                // 日別合計収支セル
-                if (isFirstRow) {
-                    htmlOutput += `<td rowspan="${rowSpanCount}" class="profit daily-total"><span style="color: ${profitColor(dailyTotalProfit)};">${dailyTotalProfit.toFixed(1)}k</span></td>`;
-                }
-
-                htmlOutput += `</tr>`;
-            });
+            const dateDisplay = yearMonth.substring(5) + '/' + day; // 例: 07/07
+            htmlOutput += renderDayRows(recordsByDay[day], dateDisplay, diaryDates, true);
         });
 
         htmlOutput += `</tbody></table></div></div>`;
     });
 
     return htmlOutput;
+}
+
+// 日付ごとの合計収支 (円) を求める (例: {'2024-07-07': -12000, ...})
+function dailyTotals(records) {
+    const totals = {};
+    records.forEach(r => totals[r.date] = (totals[r.date] || 0) + r.profit);
+    return totals;
+}
+
+// 同じ日のデータを表の行にする (日付セルと日別合計セルは rowspan でまとめる)
+function renderDayRows(dayRecords, dateDisplay, diaryDates, showDailyTotal) {
+    let html = '';
+    const rowSpanCount = dayRecords.length;
+    const date = dayRecords[0].date;
+
+    // 日別合計収支を事前に計算
+    const dailyTotalProfit = dailyTotals(dayRecords)[date] / 1000;
+
+    dayRecords.forEach((record, index) => {
+        const isFirstRow = index === 0;
+        const profit = record.profit / 1000;
+
+        // 行の開始
+        const rowClasses = isFirstRow ? 'day day-group-start' : 'day';
+        html += `<tr class="${rowClasses}">`;
+
+        if (isFirstRow) {
+            // 最初の行のみ日付セルを挿入 (日記がある日は日記へのリンクを付ける)
+            const diaryLink = diaryDates.has(date)
+                ? ` <a class="diary-link" href="diary.html#d-${date}" title="この日の日記を見る">📖</a>`
+                : '';
+            html += `<td rowspan="${rowSpanCount}">${dateDisplay}${diaryLink}</td>`;
+        }
+
+        // データの挿入（千円単位に変換）
+        html += `<td>${escapeHtml(record.machine_name)}</td>`;
+        html += `<td class="amount">${formatK(parseInt(record.investment))}</td>`;
+        html += `<td class="amount">${formatK(parseInt(record.return))}</td>`;
+
+        // 収支セル (色付け対応)
+        html += `<td class="amount profit"><span style="color: ${profitColor(profit)};">${profit.toFixed(1)}k</span></td>`;
+
+        // 日別合計収支セル
+        if (showDailyTotal && isFirstRow) {
+            html += `<td rowspan="${rowSpanCount}" class="profit daily-total"><span style="color: ${profitColor(dailyTotalProfit)};">${dailyTotalProfit.toFixed(1)}k</span></td>`;
+        }
+
+        html += `</tr>`;
+    });
+    return html;
+}
+
+// 金額順に並べた1つの表を生成する
+// target: 'record' なら1台ごとの収支、'day' なら日別合計で並べる
+// direction: -1 なら高い順、1 なら低い順 (records は日付の新しい順に並んでいること)
+function renderAmountSortedTable(records, diaryDates, target, direction) {
+    let groups;
+    if (target === 'day') {
+        // 日付ごとにまとめ、その日の合計で並べる (同額なら日付の新しい順)
+        const totals = dailyTotals(records);
+        const byDate = {};
+        records.forEach(r => (byDate[r.date] = byDate[r.date] || []).push(r));
+        groups = Object.keys(byDate)
+            .sort((a, b) => direction * (totals[a] - totals[b]) || b.localeCompare(a))
+            .map(date => byDate[date]);
+    } else {
+        // 1台ずつ並べる (sort は安定なので、同額なら日付の新しい順のまま)
+        groups = [...records]
+            .sort((a, b) => direction * (a.profit - b.profit))
+            .map(r => [r]);
+    }
+
+    const showDailyTotal = target === 'day';
+    const title = `${showDailyTotal ? '日別合計' : '1台ごとの収支'}の${direction < 0 ? '高い' : '低い'}順`;
+
+    let html = `<h2 class="month-title">${title}</h2>`;
+    html += `<div class="table-responsive"><table class="data-table" border="3">`;
+    html += `<thead><tr><th>日付</th><th>機種</th><th>投資額</th><th>回収額</th><th>収支</th>`;
+    if (showDailyTotal) html += `<th>日別合計</th>`;
+    html += `</tr></thead><tbody>`;
+    groups.forEach(dayRecords => {
+        const dateDisplay = dayRecords[0].date.replace(/-/g, '/'); // 例: 2024/07/07
+        html += renderDayRows(dayRecords, dateDisplay, diaryDates, showDailyTotal);
+    });
+    html += `</tbody></table></div>`;
+    return html;
 }
 
 // ----------------------------------------------------

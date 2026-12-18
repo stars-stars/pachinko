@@ -30,6 +30,27 @@
                                 </select>
                                 <button id="clear-btn" class="btn-clear">クリア</button>
                             </div>
+                            <div class="filter-row">
+                                <label for="amount-target">金額の対象:</label>
+                                <select id="amount-target">
+                                    <option value="record">1台ごとの収支</option>
+                                    <option value="day">日別合計</option>
+                                </select>
+                            </div>
+                            <div class="filter-row">
+                                <label for="min-amount">金額:</label>
+                                <input type="number" id="min-amount" class="amount-input" step="10" placeholder="下限">k
+                                <span class="filter-separator">〜</span>
+                                <input type="number" id="max-amount" class="amount-input" step="10" placeholder="上限" aria-label="金額の上限">k
+                            </div>
+                            <div class="filter-row">
+                                <label for="sort-order">並び順:</label>
+                                <select id="sort-order">
+                                    <option value="date-desc">日付の新しい順</option>
+                                    <option value="amount-desc">金額の高い順</option>
+                                    <option value="amount-asc">金額の低い順</option>
+                                </select>
+                            </div>
                             <div>
                                 <button id="filter-btn" class="btn-filter">絞り込み</button>
                             </div>
